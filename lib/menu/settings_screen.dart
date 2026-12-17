@@ -4,7 +4,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../core/app_info.dart';
 import '../core/prefs.dart';
 import 'how_to_play.dart';
-import 'privacy_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -71,12 +70,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!await AppInfo.rate()) _snack('Could not open the Play Store');
   }
 
-  Future<void> _contact() async {
-    if (!await AppInfo.email()) {
-      _snack('No email app found. Write to ${AppInfo.supportEmail}');
-    }
-  }
-
   void _about() {
     showAboutDialog(
       context: context,
@@ -86,7 +79,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         borderRadius: BorderRadius.circular(12),
         child: Image.asset('assets/icon/icon.png', width: 56, height: 56),
       ),
-      applicationLegalese: '© 2026 ${AppInfo.developerName}',
+      applicationLegalese: '© 2026 ${AppInfo.appName}',
       children: const [
         SizedBox(height: 16),
         Text(
@@ -145,12 +138,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onTap: () => _push(const HowToPlayScreen()),
               ),
               _Tile(
-                icon: Icons.mail_rounded,
-                title: 'Contact us',
-                subtitle: AppInfo.supportEmail,
-                onTap: _contact,
-              ),
-              _Tile(
                 icon: Icons.star_rounded,
                 title: 'Rate the app',
                 subtitle: 'Enjoying Fun Box? Leave a review',
@@ -173,12 +160,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const _Header('About'),
           _Group(
             children: [
-              _Tile(
-                icon: Icons.privacy_tip_rounded,
-                title: 'Privacy policy',
-                subtitle: 'No data is collected',
-                onTap: () => _push(const PrivacyPolicyScreen()),
-              ),
               _Tile(
                 icon: Icons.info_rounded,
                 title: 'About ${AppInfo.appName}',

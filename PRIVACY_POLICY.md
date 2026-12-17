@@ -1,8 +1,8 @@
 # Privacy Policy — Fun Box: 4 in 1
 
-_Last updated: [DATE]_
+_Last updated: December 2026_
 
-Fun Box: 4 in 1 ("the app") is developed by [YOUR NAME / STUDIO].
+Fun Box: 4 in 1 ("the app") is a casual game collection for Android.
 
 ## Information we collect
 
@@ -31,4 +31,4 @@ new date.
 
 ## Contact
 
-[YOUR EMAIL ADDRESS]
+lavishagajera@gmail.com

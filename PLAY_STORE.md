@@ -6,19 +6,11 @@ The application ID is currently `com.funbox.fourinone` in
 `android/app/build.gradle.kts`. Change it to something you own, such as
 `com.yourname.funbox`. **You can never change it after the first upload.**
 
-## 1b. Fill in your details in the app
+## 1b. App details
 
-Edit `lib/core/app_info.dart`:
-
-- `packageId`: same value as `applicationId` (it is used by "Rate the app")
-- `developerName` and `supportEmail`: shown in Settings → Contact us / About.
-  Use the same email as in your Play Console contact details.
-- `privacyPolicyUrl`: the public URL of your hosted privacy policy. When set,
-  the in-app policy page shows a "View online version" button.
-
-The in-app pages (Settings → Privacy policy / About / How to play) cover
-Play's requirements: an accessible privacy policy, contact info, and enough
-instructions and content for the "minimum functionality" policy.
+In `lib/core/app_info.dart`, `packageId` must equal `applicationId`, because
+"Rate the app" uses it. The privacy policy and contact email live on the website
+(`docs/`) and in the Play Console listing, not inside the app.
 
 ## 2. Upload keystore (already created)
 
@@ -93,10 +85,9 @@ privacy policy URL for Play Console).
 1. Create a GitHub repo and push this project (the keystore stays out because of `.gitignore`).
 2. In the repo, go to Settings → Pages → Source: "Deploy from a branch", Branch: `main`, Folder: `/docs`.
 3. The site goes live at `https://<username>.github.io/<repo>/`.
-4. Put `https://<username>.github.io/<repo>/privacy.html` in
-   - Play Console → App content → Privacy policy
-   - `privacyPolicyUrl` in `lib/core/app_info.dart`
-5. Replace `support@example.com` in `docs/index.html` and `docs/privacy.html` with your email.
+4. Put `https://aarushikhunt-code.github.io/funbox-4in1/privacy.html` in
+   Play Console → App content → Privacy policy.
+5. The contact email (lavishagajera@gmail.com) is in `docs/index.html` and `docs/privacy.html`.
 
 ## Regenerating the art
 

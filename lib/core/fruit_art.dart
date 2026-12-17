@@ -121,7 +121,12 @@ class FruitArt {
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
 
-  static Color juiceOf(FruitKind k) => _styles[k]!.flesh;
+  /// Splash colour. Pale-fleshed fruit use their skin colour, otherwise the
+  /// juice looks grey on dark backgrounds.
+  static Color juiceOf(FruitKind k) => switch (k) {
+    FruitKind.apple || FruitKind.pear => _styles[k]!.skin,
+    _ => _styles[k]!.flesh,
+  };
   static Color skinOf(FruitKind k) => _styles[k]!.skin;
 
   static Color _light(Color c, [double t = 0.45]) =>

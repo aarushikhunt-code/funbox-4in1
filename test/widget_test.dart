@@ -88,7 +88,7 @@ void main() {
     expect(Prefs.tipSeen('stack'), isTrue);
   });
 
-  testWidgets('settings, how-to-play and privacy pages open', (tester) async {
+  testWidgets('settings and how-to-play pages open', (tester) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -102,11 +102,8 @@ void main() {
     expect(find.text('Fruit Merge'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-
-    await tester.scrollUntilVisible(find.text('Privacy policy'), 200);
-    await tester.tap(find.text('Privacy policy'));
-    await tester.pumpAndSettle();
-    expect(find.text('Information we collect'), findsOneWidget);
+    expect(find.text('Privacy policy'), findsNothing);
+    expect(find.text('Contact us'), findsNothing);
   });
 
   test('reset scores clears every best score', () async {

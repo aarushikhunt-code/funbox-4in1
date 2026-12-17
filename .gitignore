@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Release builds (upload manually to Play Console)
+store/*.aab
+store/*.apk

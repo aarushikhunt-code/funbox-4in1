@@ -304,7 +304,11 @@ class _GameShellState extends State<GameShell> {
             ),
             child: const Text(
               'NEW BEST!',
-              style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5),
+              style: TextStyle(
+                color: Color(0xFF3E2A00),
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.5,
+              ),
             ),
           ),
         Text(
